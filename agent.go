@@ -18,6 +18,19 @@ type Antivirus struct {
 	IsUpdated bool   `json:"is_updated,omitempty"`
 }
 
+type Firewall struct {
+	Name     string `json:"name,omitempty"`
+	IsActive bool   `json:"is_active,omitempty"`
+}
+
+type TPM struct {
+	IsPresent   bool   `json:"is_present,omitempty"`
+	IsActivated bool   `json:"is_activated,omitempty"`
+	IsEnabled   bool   `json:"is_enabled,omitempty"`
+	IsOwned     bool   `json:"is_owned,omitempty"`
+	Version     string `json:"version,omitempty"`
+}
+
 type OperatingSystem struct {
 	Version        string    `json:"version,omitempty"`
 	Description    string    `json:"description,omitempty"`
@@ -37,6 +50,7 @@ type LogicalDisk struct {
 	RemainingSpaceInUnits string `json:"remaining_space_in_units,omitempty"`
 	VolumeName            string `json:"volume_name,omitempty"`
 	BitLockerStatus       string `json:"bitlocker_status,omitempty"`
+	IsRemovable           bool   `json:"is_removable,omitempty"`
 }
 
 type PhysicalDisk struct {
@@ -52,6 +66,13 @@ type Monitor struct {
 	Serial            string `json:"serial,omitempty"`
 	WeekOfManufacture string `json:"week_of_manufacture,omitempty"`
 	YearOfManufacture string `json:"year_of_manufacture,omitempty"`
+}
+
+type GraphicsCard struct {
+	Model         string `json:"model,omitempty"`
+	Vendor        string `json:"vendor,omitempty"`
+	Memory        string `json:"memory,omitempty"`
+	DriverVersion string `json:"driver_version,omitempty"`
 }
 
 type MemorySlot struct {
@@ -171,10 +192,13 @@ type AgentReport struct {
 	DebugMode                   bool             `json:"debug,omitempty"`
 	Computer                    Computer         `json:"computer"`
 	Antivirus                   Antivirus        `json:"antivirus"`
+	Firewall                    Firewall         `json:"firewall"`
+	TPM                         TPM              `json:"tpm"`
 	OperatingSystem             OperatingSystem  `json:"operatingsystem"`
 	LogicalDisks                []LogicalDisk    `json:"logicaldisks,omitempty"`
 	PhysicalDisks               []PhysicalDisk   `json:"physicaldisks,omitempty"`
 	Monitors                    []Monitor        `json:"monitors,omitempty"`
+	GraphicsCards               []GraphicsCard   `json:"graphics_cards,omitempty"`
 	MemorySlots                 []MemorySlot     `json:"memoryslots,omitempty"`
 	Printers                    []Printer        `json:"printers,omitempty"`
 	Shares                      []Share          `json:"shares,omitempty"`
