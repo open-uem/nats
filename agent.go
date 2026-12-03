@@ -83,6 +83,7 @@ type SystemUpdate struct {
 	LastInstall    time.Time `json:"last_install"`
 	LastSearch     time.Time `json:"last_search"`
 	PendingUpdates bool      `json:"pending_updates,omitempty"`
+	RebootRequired bool      `json:"reboot_required,omitempty"`
 }
 
 type NetworkAdapter struct {
